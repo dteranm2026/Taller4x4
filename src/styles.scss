@@ -1,0 +1,33 @@
+
+:root {
+  --f-display: 'Big Shoulders Display', Impact, sans-serif;
+  --f-body: 'Barlow', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --accent: #ff6a13; --accent-ink: #0e0e0e; --verde: #8a9a5b;
+  --bg: #0e0e0e; --bg-2: #161513; --card: #1a1917; --line: #2c2a26;
+  --ink: #f2ede4; --muted: #a39e94;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; font-family: var(--f-body); font-size: 17px; background: var(--bg); color: var(--ink); line-height: 1.6; }
+img, video { display: block; }
+.container { width: min(1240px, 92%); margin: 0 auto; }
+.section { padding: 7rem 0; position: relative; }
+.section.alt { background: var(--bg-2); }
+
+/* Encabezado de sección editorial: número + etiqueta mono, título grande alineado a la izquierda */
+.kicker { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+  display: flex; align-items: center; gap: .8rem; margin: 0 0 1rem;
+  &::after { content: ''; height: 1px; width: 64px; background: currentColor; opacity: .6; } }
+.titulo { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; line-height: .92;
+  font-size: clamp(2.8rem, 7vw, 5.5rem); letter-spacing: .005em; margin: 0 0 1.25rem; }
+.subtitulo { color: var(--muted); max-width: 560px; margin: 0 0 3.5rem; font-size: 1.1rem; }
+.mono { font-family: var(--f-mono); }
+
+.btn { display: inline-flex; align-items: center; gap: .6rem; background: var(--accent); color: var(--accent-ink);
+  padding: 1rem 1.6rem; border: 2px solid var(--accent); font-family: var(--f-mono); font-weight: 600; font-size: .85rem;
+  letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform .15s, background .2s;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  &:hover { transform: translateY(-2px); } }
+.btn-outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-sm { padding: .55rem 1rem; font-size: .75rem; }

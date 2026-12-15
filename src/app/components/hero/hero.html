@@ -1,0 +1,23 @@
+<section id="inicio" class="hero">
+  <video class="bg" src="dunas/video-3.mp4" poster="dunas/foto-4.jpg" autoplay muted loop playsinline></video>
+  <div class="overlay"></div>
+  <div class="container content">
+    <p class="kicker">Taller especialista Jeep · 4x4</p>
+    <h1>Mecánica original.<br /><span>Preparación</span> para la ruta.</h1>
+    <ul class="destacados">@for (d of destacados; track d) { <li>{{ d }}</li> }</ul>
+    <div class="fila">
+      <p class="lead">Mantenimiento, diagnóstico y preparación off-road para Jeep en Lima. Del día a día a las dunas.</p>
+      <div class="cta">
+        <a [href]="'https://wa.me/' + taller.whatsapp" target="_blank" rel="noopener" class="btn">Escríbenos por WhatsApp</a>
+        <a [href]="'tel:' + taller.telefono" class="btn btn-outline">Llamar ahora</a>
+      </div>
+    </div>
+  </div>
+  <div class="franja">
+    <div class="container items">
+      <a [href]="'tel:' + taller.telefono"><span>Teléfono</span>{{ taller.telefono }}</a>
+      <a [href]="'mailto:' + taller.correo"><span>Correo</span>{{ taller.correo }}</a>
+      <div><span>Especialistas desde</span>{{ taller.desde }}</div>
+    </div>
+  </div>
+</section>

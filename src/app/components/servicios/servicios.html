@@ -1,0 +1,28 @@
+<section id="servicios" class="section">
+  <div class="container">
+    <div class="cab">
+      <div>
+        <p class="kicker">Servicios</p>
+        <h2 class="titulo">Todo lo que tu Jeep necesita.</h2>
+        <p class="subtitulo">Mecánica especializada para el día a día y preparación off-road para la aventura.</p>
+      </div>
+      <figure class="foto"><img src="dunas/foto-1.jpg" alt="Jeep preparado en la cima de una duna" loading="lazy" /></figure>
+    </div>
+    <h3 class="grupo">Mecánica y diagnóstico</h3>
+    <div class="grid">
+      @for (s of mecanica; track s.titulo) {
+        <article class="card"><h4>{{ s.titulo }}</h4><p>{{ s.descripcion }}</p></article>
+      }
+    </div>
+    <h3 class="grupo off">Preparación off-road y overland</h3>
+    <div class="grid">
+      @for (s of offroad; track s.titulo) {
+        <article class="card off"><h4>{{ s.titulo }}</h4><p>{{ s.descripcion }}</p></article>
+      }
+    </div>
+    <div class="nota">
+      <p><strong>Cotización transparente.</strong> El costo depende del modelo, el año y el estado del vehículo. Te explicamos el diagnóstico y el presupuesto antes de empezar.</p>
+      <a href="#cotizacion" class="btn">Pedir cotización</a>
+    </div>
+  </div>
+</section>

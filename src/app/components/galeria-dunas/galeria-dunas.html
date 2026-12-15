@@ -1,0 +1,31 @@
+<section id="dunas" class="section alt">
+  <div class="container">
+    <div class="cabecera">
+      <div>
+        <p class="kicker">Proyecto</p>
+        <h2 class="titulo">{{ proyecto.titulo }}</h2>
+        <p class="subtitulo">{{ proyecto.descripcion }}</p>
+      </div>
+      <dl class="ficha">
+        @for (f of proyecto.ficha; track f[0]) { <div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div> }
+      </dl>
+    </div>
+    <div class="bento">
+      @for (f of fotos; track f.src; let i = $index) {
+        <button class="thumb t{{ i }}" (click)="abrir(f)"><img [src]="f.src" [alt]="f.alt" loading="lazy" /><span class="mono">{{ f.alt }}</span></button>
+      }
+    </div>
+    <p class="kicker videos-k">En ruta · video</p>
+    <div class="videos">
+      @for (v of videos; track v.src) {
+        <video [src]="v.src" [poster]="v.poster" controls preload="none" playsinline [attr.aria-label]="v.alt"></video>
+      }
+    </div>
+  </div>
+  @if (seleccion(); as s) {
+    <div class="lightbox" (click)="cerrar()">
+      <img [src]="s.src" [alt]="s.alt" />
+      <button class="cerrar" aria-label="Cerrar">✕</button>
+    </div>
+  }
+</section>

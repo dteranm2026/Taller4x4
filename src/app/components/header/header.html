@@ -1,0 +1,10 @@
+<header class="header">
+  <div class="container bar">
+    <a href="#inicio" class="logo"><span class="marca">{{ taller.nombre }}</span><span class="sub">Lima · Perú</span></a>
+    <button class="menu-btn" (click)="toggle()" [attr.aria-expanded]="abierto()" aria-label="Abrir menú">Menú</button>
+    <nav [class.open]="abierto()" (click)="cerrar()">
+      @for (n of nav.slice(1); track n[0]) { <a [href]="'#' + n[0]">{{ n[1] }}</a> }
+      <a class="btn btn-sm" [href]="'tel:' + taller.telefono">{{ taller.telefono }}</a>
+    </nav>
+  </div>
+</header>

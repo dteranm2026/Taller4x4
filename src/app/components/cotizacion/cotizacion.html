@@ -1,0 +1,69 @@
+<section id="cotizacion" class="section alt">
+  <div class="container split">
+   <div class="intro">
+    <p class="kicker">Cotizador</p>
+    <h2 class="titulo">Cotiza en<br />3 pasos.</h2>
+    <p class="subtitulo">Elige tu Jeep, el servicio y deja tu contacto. El mensaje sale listo por WhatsApp o correo.</p>
+    <ol class="pasos">
+      <li [class.activo]="paso() >= 1"><b>01</b> Tu Jeep</li>
+      <li [class.activo]="paso() >= 2"><b>02</b> Servicio</li>
+      <li [class.activo]="paso() >= 3"><b>03</b> Contacto</li>
+    </ol>
+   </div>
+    <form [formGroup]="form" class="form" (ngSubmit)="enviarWhatsapp()">
+      @switch (paso()) {
+        @case (1) {
+          <div formGroupName="vehiculo" class="campos">
+            <label>Modelo *
+              <select formControlName="modelo" [class.error]="invalido('vehiculo.modelo')">
+                <option value="" disabled>Selecciona tu modelo</option>
+                @for (m of modelos; track m) { <option [value]="m">{{ m }}</option> }
+              </select>
+            </label>
+            <label>Año *
+              <select formControlName="anio" [class.error]="invalido('vehiculo.anio')">
+                <option value="" disabled>Año</option>
+                @for (a of anios; track a) { <option [value]="a">{{ a }}</option> }
+              </select>
+            </label>
+          </div>
+        }
+        @case (2) {
+          <div formGroupName="servicio" class="campos">
+            <label class="full">Servicio *
+              <select formControlName="servicio" [class.error]="invalido('servicio.servicio')">
+                <option value="" disabled>Selecciona un servicio</option>
+                @for (b of bloques; track b.id) {
+                  <optgroup [label]="b.titulo">
+                    @for (i of b.items; track i) { <option [value]="i">{{ i }}</option> }
+                  </optgroup>
+                }
+                <option value="Otro">Otro</option>
+              </select>
+            </label>
+            <label class="full">Detalle
+              <textarea formControlName="detalle" rows="4" placeholder="Cuéntanos qué necesitas o qué falla"></textarea>
+            </label>
+          </div>
+        }
+        @case (3) {
+          <div formGroupName="contacto" class="campos">
+            <label>Nombre *<input formControlName="nombre" [class.error]="invalido('contacto.nombre')" /></label>
+            <label>Teléfono / WhatsApp *<input formControlName="telefono" type="tel" [class.error]="invalido('contacto.telefono')" /></label>
+            <label class="full">Correo<input formControlName="correo" type="email" [class.error]="invalido('contacto.correo')" /></label>
+          </div>
+        }
+      }
+      <div class="acciones">
+        @if (paso() > 1) { <button type="button" class="btn btn-outline" (click)="atras()">Atrás</button> }
+        @if (paso() < 3) {
+          <button type="button" class="btn" (click)="siguiente()">Siguiente</button>
+        } @else {
+          <button type="submit" class="btn">Enviar por WhatsApp</button>
+          <button type="button" class="btn btn-outline" (click)="enviarCorreo()">Enviar por correo</button>
+        }
+      </div>
+      @if (enviado()) { <p class="ok">¡Gracias! Abrimos tu WhatsApp o correo con la solicitud lista para enviar.</p> }
+    </form>
+  </div>
+</section>

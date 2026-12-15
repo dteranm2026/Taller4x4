@@ -1,0 +1,16 @@
+.header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; line-height: 1; }
+.marca { font-family: var(--f-display); font-weight: 900; font-size: 1.7rem; text-transform: uppercase; letter-spacing: .02em; }
+.sub { font-family: var(--f-mono); font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-top: .25rem; }
+nav { display: flex; gap: 1.4rem; align-items: center; }
+nav a:not(.btn) { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  text-decoration: none; &:hover { color: var(--ink); } }
+.menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--ink); font-family: var(--f-mono);
+  text-transform: uppercase; padding: .5rem .9rem; cursor: pointer; }
+@media (max-width: 1100px) {
+  .menu-btn { display: block; }
+  nav { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; background: var(--bg); padding: 1.5rem; border-bottom: 1px solid var(--line); }
+  nav.open { display: flex; }
+}

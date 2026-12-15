@@ -1,0 +1,15 @@
+<section id="marcas" class="marcas">
+  <div class="container fila">
+    <p class="kicker">Marcas que atendemos</p>
+    <ul class="vehiculos">@for (m of vehiculos; track m) { <li>{{ m }}</li> }</ul>
+  </div>
+  <div class="cinta-wrap" aria-label="Marcas de repuestos y equipamiento que instalamos">
+    <div class="cinta">
+      @for (r of [1, 2]; track r) {
+        <div class="grupo" [attr.aria-hidden]="r === 2">
+          @for (m of repuestos; track m) { <span>{{ m }}</span><i>✦</i> }
+        </div>
+      }
+    </div>
+  </div>
+</section>

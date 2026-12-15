@@ -1,0 +1,9 @@
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.op { margin: 0; background: var(--card); border: 1px solid var(--line); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
+  p { margin: 0; font-size: 1.1rem; }
+  footer { display: flex; align-items: center; gap: .8rem; font-weight: 600; }
+  em { margin-left: auto; font-style: normal; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); } }
+.av { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; }
+.hueco { border-style: dashed; color: var(--muted); .av { background: var(--line); color: var(--muted); } }
+.mas { margin-top: 2rem; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }

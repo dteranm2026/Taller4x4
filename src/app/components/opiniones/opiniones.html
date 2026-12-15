@@ -1,0 +1,21 @@
+<section id="opiniones" class="section">
+  <div class="container">
+    <p class="kicker">Opiniones</p>
+    <h2 class="titulo">Lo que dicen nuestros clientes.</h2>
+    <div class="grid">
+      @for (o of opiniones; track o.nombre) {
+        <blockquote class="op">
+          <p>“{{ o.texto }}”</p>
+          <footer><span class="av">{{ inicial(o.nombre) }}</span>{{ o.nombre }}<em>Reseña de Google</em></footer>
+        </blockquote>
+      } @empty {
+        @for (h of huecos; track h) {
+          <div class="op hueco"><p>Aquí irá una opinión real de Google.</p><footer><span class="av">?</span>Pendiente</footer></div>
+        }
+      }
+    </div>
+    @if (taller.resenasUrl) {
+      <a class="btn btn-outline mas" [href]="taller.resenasUrl" target="_blank" rel="noopener">Ver más opiniones en Google</a>
+    }
+  </div>
+</section>

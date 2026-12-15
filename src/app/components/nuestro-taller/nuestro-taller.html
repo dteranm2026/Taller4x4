@@ -1,0 +1,21 @@
+<section id="taller" class="section alt">
+  <div class="container">
+    <p class="kicker">Nuestro taller</p>
+    <h2 class="titulo">Donde se cuida tu Jeep.</h2>
+    <p class="subtitulo">Herramientas, escáner y espacio para trabajar cada vehículo con calma.</p>
+    <div class="galeria">
+      @for (f of fotos; track f.src) {
+        <figure><img [src]="f.src" [alt]="f.alt" loading="lazy" /><figcaption>{{ f.pie }}</figcaption></figure>
+      } @empty {
+        @for (h of huecos; track h) {
+          <figure class="hueco"><span>Foto del taller {{ h }}</span><figcaption>Pendiente: foto real del local</figcaption></figure>
+        }
+      }
+    </div>
+    <div class="fortalezas">
+      @for (f of fortalezas; track f.titulo) {
+        <div><strong>{{ f.valor }}</strong><span>{{ f.titulo }}</span><p>{{ f.texto }}</p></div>
+      }
+    </div>
+  </div>
+</section>
