@@ -1,17 +1,21 @@
 // Contenido del sitio. Todo lo marcado con SUPUESTO es de ejemplo: reemplazar por los datos reales.
 export const TALLER = {
-  nombre: 'Taller 4x4 Jeep',                 // SUPUESTO
+  nombre: 'Emotor 4x4',
   eslogan: 'Especialistas en mantenimiento y preparación 4x4 para Jeep',
-  telefono: '+51 999 999 999',               // SUPUESTO
-  whatsapp: '51999999999',                   // SUPUESTO (solo dígitos, con código de país)
-  correo: 'contacto@taller4x4.pe',           // SUPUESTO
+  telefono: '+51 930 211 263',
+  whatsapp: '51930211263',                   // solo dígitos, con código de país
+  correo: 'taller@emotor4x4.com',            // aquí llegan las cotizaciones
+  // Envío directo de cotizaciones sin abrir el correo del cliente: crear un formulario gratis en
+  // https://formspree.io con taller@emotor4x4.com y pegar aquí su URL (https://formspree.io/f/xxxx).
+  // Si queda vacío, el botón abre el programa de correo del cliente con el mensaje listo.
+  formulario: '',
   direccion: 'Lima, Perú',                   // SUPUESTO: dirección exacta
-  horario: [                                 // SUPUESTO
-    ['Lunes a viernes', '8:00 a 18:00'],
-    ['Sábado', '8:00 a 13:00'],
+  horario: [
+    ['Lunes a viernes', '8:30 a 18:00'],
+    ['Sábado', '8:30 a 14:00'],
     ['Domingo', 'Cerrado'],
   ],
-  desde: '20XX',                             // SUPUESTO: año de fundación
+  desde: '2020',
   mapaQuery: 'Lima, Perú',                   // SUPUESTO: dirección para el mapa
   resenasUrl: '',                            // SUPUESTO: enlace a las reseñas de Google
   facebook: '',                              // SUPUESTO
@@ -35,15 +39,14 @@ export const SERVICIOS: Servicio[] = [
   { tipo: 'mecanica', titulo: 'Frenos', descripcion: 'Pastillas, discos, líquido y revisión completa.' },
   { tipo: 'mecanica', titulo: 'Suspensión y dirección', descripcion: 'Amortiguadores, rótulas, terminales y alineamiento.' },
   { tipo: 'offroad', titulo: 'Kits de suspensión', descripcion: 'Instalación de lift kits y amortiguadores off-road.' },
-  { tipo: 'offroad', titulo: 'Winches y bumpers', descripcion: 'Parachoques reforzados, winches y protección de bajos.' },
-  { tipo: 'offroad', titulo: 'Iluminación y snorkel', descripcion: 'Faros auxiliares, barras LED y snorkel.' },
+  { tipo: 'offroad', titulo: 'Cambio de relación de diferenciales', descripcion: 'Relación de diferenciales adaptada a llantas más grandes y más fuerza en trocha.' },
   { tipo: 'offroad', titulo: 'Alineamiento 4x4', descripcion: 'Alineamiento para vehículos levantados y llantas grandes.' },
 ];
 
 export const MODELOS = ['Wrangler TJ', 'Wrangler JK', 'Wrangler JL', 'Gladiator JT', 'Grand Cherokee', 'Cherokee', 'Compass', 'Renegade', 'Otro 4x4'];
 
 export const FORTALEZAS = [
-  { valor: '20XX', titulo: 'Desde', texto: 'Año de fundación del taller.' }, // SUPUESTO
+  { valor: '2020', titulo: 'Desde', texto: 'Año de fundación del taller.' },
   { valor: 'Jeep', titulo: 'Especialistas', texto: 'Trabajamos todos los modelos Jeep.' },
   { valor: 'Escáner', titulo: 'Diagnóstico preciso', texto: 'Encontramos la falla antes de cambiar piezas.' },
   { valor: '4x4', titulo: 'Preparación', texto: 'Dejamos tu Jeep listo para la trocha.' },
@@ -78,5 +81,5 @@ export const PROYECTO_DUNAS = {
 
 export const NAV = [
   ['inicio', 'Inicio'], ['marcas', 'Marcas'], ['servicios', 'Servicios'], ['taller', 'Nuestro taller'],
-  ['opiniones', 'Opiniones'], ['cotizacion', 'Cotizar'], ['ubicacion', 'Ubicación'], ['dunas', 'Proyectos'],
+  ['cotizacion', 'Cotizar'], ['ubicacion', 'Ubicación'], ['dunas', 'Proyectos'],
 ];

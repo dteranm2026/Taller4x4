@@ -14,3 +14,4 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .acciones { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: flex-end; margin-top: 2rem; }
 .ok { color: #6fcf7f; font-family: var(--f-mono); font-size: .85rem; }
 @media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 2rem; } .campos { grid-template-columns: 1fr; } .form { padding: 1.5rem; } }
+.err { color: #ff8a80; font-family: var(--f-mono); font-size: .85rem; }

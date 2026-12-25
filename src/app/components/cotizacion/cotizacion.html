@@ -63,7 +63,12 @@
           <button type="button" class="btn btn-outline" (click)="enviarCorreo()">Enviar por correo</button>
         }
       </div>
-      @if (enviado()) { <p class="ok">¡Gracias! Abrimos tu WhatsApp o correo con la solicitud lista para enviar.</p> }
+      @switch (estado()) {
+        @case ('enviando') { <p class="ok">Enviando tu solicitud…</p> }
+        @case ('ok') { <p class="ok">¡Listo! Recibimos tu cotización y te responderemos pronto.</p> }
+        @case ('error') { <p class="err">No se pudo enviar. Escríbenos por WhatsApp o a {{ correo }}.</p> }
+        @default { @if (enviado()) { <p class="ok">¡Gracias! Abrimos tu WhatsApp o correo con la solicitud lista para enviar.</p> } }
+      }
     </form>
   </div>
 </section>

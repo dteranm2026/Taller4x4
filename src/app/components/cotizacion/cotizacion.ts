@@ -11,13 +11,14 @@ import { MODELOS, SERVICIOS, TALLER } from '../../data/taller';
 export class Cotizacion {
   private readonly fb = inject(FormBuilder);
   protected readonly bloques = [
-    { id: 'mecanica', titulo: 'Mecánica y diagnóstico', items: SERVICIOS.filter(s => s.tipo === 'mecanica').map(s => s.titulo) },
-    { id: 'offroad', titulo: 'Preparación off-road', items: SERVICIOS.filter(s => s.tipo === 'offroad').map(s => s.titulo) },
+    { id: 'servicios', titulo: 'Mecánica y diagnóstico y preparación off-road', items: SERVICIOS.map(s => s.titulo) },
   ];
   protected readonly modelos = MODELOS;
+  protected readonly correo = TALLER.correo;
   protected readonly anios = Array.from({ length: 30 }, (_, i) => new Date().getFullYear() + 1 - i);
   protected readonly paso = signal(1);
   protected readonly enviado = signal(false);
+  protected readonly estado = signal<'' | 'enviando' | 'ok' | 'error'>('');
 
   protected readonly form = this.fb.nonNullable.group({
     vehiculo: this.fb.nonNullable.group({
@@ -65,9 +66,28 @@ export class Cotizacion {
     if (this.validar()) window.open(`https://wa.me/${TALLER.whatsapp}?text=${encodeURIComponent(this.mensaje())}`, '_blank');
   }
 
-  protected enviarCorreo() {
-    if (this.validar()) {
+  protected async enviarCorreo() {
+    if (!this.validar()) return;
+    if (!TALLER.formulario) {
       window.location.href = `mailto:${TALLER.correo}?subject=${encodeURIComponent('Solicitud de cotización')}&body=${encodeURIComponent(this.mensaje())}`;
+      return;
+    }
+    const v = this.form.getRawValue();
+    this.estado.set('enviando');
+    try {
+      const r = await fetch(TALLER.formulario, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Cotización: ${v.vehiculo.modelo} ${v.vehiculo.anio}`,
+          nombre: v.contacto.nombre, telefono: v.contacto.telefono, email: v.contacto.correo,
+          vehiculo: `${v.vehiculo.modelo} ${v.vehiculo.anio}`, servicio: v.servicio.servicio,
+          detalle: v.servicio.detalle, mensaje: this.mensaje(),
+        }),
+      });
+      this.estado.set(r.ok ? 'ok' : 'error');
+    } catch {
+      this.estado.set('error');
     }
   }
 

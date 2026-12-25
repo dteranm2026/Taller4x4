@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="#0e0e0e"/>
+    <path d="M-2 56c12-7 22-9 34-9s22 2 34 9v10H-2z" fill="#ff6a13" opacity=".3"/>
+    <!-- antena con bandera -->
+    <path d="M14 17v-9" stroke="#f2ede4" stroke-width="1.4"/><path d="M14 8l6 2.2-6 2.2z" fill="#f2ede4"/>
+    <!-- carrocería cuadrada tipo 4x4, techo plano y parabrisas vertical -->
+    <path d="M11 17h29l4 9h9a2 2 0 0 1 2 2v9H9V19a2 2 0 0 1 2-2z" fill="#ff6a13"/>
+    <path d="M14 20h10v6H14zM27 20h10.5l2.7 6H27z" fill="#0e0e0e"/>
+    <rect x="53" y="29" width="3" height="3" fill="#f2ede4"/>
+    <!-- rueda de repuesto -->
+    <rect x="5" y="22" width="5" height="12" rx="2.5" fill="#f2ede4"/>
+    <!-- llantas grandes -->
+    <circle cx="19" cy="41" r="8" fill="#0e0e0e"/><circle cx="19" cy="41" r="6" fill="#f2ede4"/><circle cx="19" cy="41" r="2.6" fill="#0e0e0e"/>
+    <circle cx="46" cy="41" r="8" fill="#0e0e0e"/><circle cx="46" cy="41" r="6" fill="#f2ede4"/><circle cx="46" cy="41" r="2.6" fill="#0e0e0e"/>
+  </g>
+</svg>

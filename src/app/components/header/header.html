@@ -1,6 +1,6 @@
 <header class="header">
   <div class="container bar">
-    <a href="#inicio" class="logo"><span class="marca">{{ taller.nombre }}</span><span class="sub">Lima · Perú</span></a>
+    <a href="#inicio" class="logo"><img src="icono.svg" alt="" width="40" height="40" /><span class="marca">{{ taller.nombre }}</span><span class="sub">Lima · Perú</span></a>
     <button class="menu-btn" (click)="toggle()" [attr.aria-expanded]="abierto()" aria-label="Abrir menú">Menú</button>
     <nav [class.open]="abierto()" (click)="cerrar()">
       @for (n of nav.slice(1); track n[0]) { <a [href]="'#' + n[0]">{{ n[1] }}</a> }

@@ -8,16 +8,10 @@
       </div>
       <figure class="foto"><img src="dunas/foto-1.jpg" alt="Jeep preparado en la cima de una duna" loading="lazy" /></figure>
     </div>
-    <h3 class="grupo">Mecánica y diagnóstico</h3>
+    <h3 class="grupo">Mecánica y diagnóstico y preparación off-road</h3>
     <div class="grid">
-      @for (s of mecanica; track s.titulo) {
-        <article class="card"><h4>{{ s.titulo }}</h4><p>{{ s.descripcion }}</p></article>
-      }
-    </div>
-    <h3 class="grupo off">Preparación off-road y overland</h3>
-    <div class="grid">
-      @for (s of offroad; track s.titulo) {
-        <article class="card off"><h4>{{ s.titulo }}</h4><p>{{ s.descripcion }}</p></article>
+      @for (s of servicios; track s.titulo) {
+        <article class="card" [class.off]="s.tipo === 'offroad'"><h4>{{ s.titulo }}</h4><p>{{ s.descripcion }}</p></article>
       }
     </div>
     <div class="nota">
