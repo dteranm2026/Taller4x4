@@ -31,7 +31,8 @@ Todo el texto y los datos están en **`src/app/data/taller.ts`**:
 
 | Qué | Constante |
 |---|---|
-| Nombre, teléfono, WhatsApp, correo, dirección, horario, año de fundación, mapa, redes | `TALLER` |
+| Nombre, teléfono, WhatsApp, correo, dirección, horario, año de fundación, redes | `TALLER` |
+| Ubicación del mapa (latitud y longitud) | `TALLER.ubicacion` |
 | Envío directo de cotizaciones al correo (Formspree, opcional) | `TALLER.formulario` |
 | Servicios (mecánica y off-road) | `SERVICIOS` |
 | Marcas de vehículos y de repuestos | `MARCAS_VEHICULO`, `MARCAS_REPUESTOS` |

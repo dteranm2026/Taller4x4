@@ -16,7 +16,7 @@ export const TALLER = {
     ['Domingo', 'Cerrado'],
   ],
   desde: '2020',
-  mapaQuery: 'Lima, Perú',                   // SUPUESTO: dirección para el mapa
+  ubicacion: { lat: -12.0244244, lng: -76.9367376, zoom: 17 }, // ubicación del taller en Google Maps
   resenasUrl: '',                            // SUPUESTO: enlace a las reseñas de Google
   facebook: '',                              // SUPUESTO
   instagram: '',                             // SUPUESTO
