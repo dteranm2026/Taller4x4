@@ -9,7 +9,7 @@ export const TALLER = {
   // https://formspree.io con taller@emotor4x4.com y pegar aquí su URL (https://formspree.io/f/xxxx).
   // Si queda vacío, el botón abre el programa de correo del cliente con el mensaje listo.
   formulario: '',
-  direccion: 'Lima, Perú',                   // SUPUESTO: dirección exacta
+  direccion: 'Ate, Lima, Perú',
   horario: [
     ['Lunes a viernes', '8:30 a 18:00'],
     ['Sábado', '8:30 a 14:00'],
