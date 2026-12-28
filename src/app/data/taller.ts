@@ -52,13 +52,22 @@ export const FORTALEZAS = [
   { valor: '4x4', titulo: 'Preparación', texto: 'Dejamos tu Jeep listo para la trocha.' },
 ];
 
-// SUPUESTO: reemplazar por fotos reales del local (en public/taller/)
-export const FOTOS_TALLER: { src: string; alt: string; pie: string }[] = [];
+// Fotos reales del taller (archivos en public/taller/). forma: 'grande' ocupa 2x2, 'ancha' ocupa 2 columnas.
+export const FOTOS_TALLER: { src: string; alt: string; pie: string; forma?: 'grande' | 'ancha' }[] = [
+  { src: 'taller/taller-1.jpg', alt: 'Dos Jeep Wrangler sobre gatas en el taller', pie: 'Trabajo de suspensión', forma: 'grande' },
+  { src: 'taller/taller-2.jpg', alt: 'Jeep Wrangler rojo en reparación', pie: 'Wrangler en servicio' },
+  { src: 'taller/taller-5.jpg', alt: 'Mecánico armando un amortiguador', pie: 'Armado de amortiguadores' },
+  { src: 'taller/taller-3.jpg', alt: 'Camionetas 4x4 dentro del taller', pie: 'Nuestro taller', forma: 'ancha' },
+  { src: 'taller/taller-6.jpg', alt: 'Diferencial abierto sobre caballetes', pie: 'Diferenciales' },
+  { src: 'taller/taller-7.jpg', alt: 'Cambio de frenos y suspensión delantera', pie: 'Frenos y suspensión' },
+  { src: 'taller/taller-8.jpg', alt: 'Escáner de diagnóstico conectado a un Jeep', pie: 'Diagnóstico con escáner' },
+  { src: 'taller/taller-4.jpg', alt: 'Jeep preparados con llanta de repuesto', pie: 'Jeeps preparados' },
+];
 
 // SUPUESTO: pegar aquí 3 opiniones reales de Google. No inventar.
 export const OPINIONES: { nombre: string; texto: string }[] = [];
 
-export interface MediaDunas { tipo: 'foto' | 'video'; src: string; poster?: string; alt: string; }
+export interface MediaDunas { tipo: 'foto' | 'video'; src: string; poster?: string; alt: string; forma?: 'grande' | 'alta' | 'ancha'; }
 
 export const PROYECTO_DUNAS = {
   titulo: 'Proyecto Dunas',
@@ -70,12 +79,15 @@ export const PROYECTO_DUNAS = {
     ['Equipamiento', 'Por confirmar'],
   ],
   media: [
-    { tipo: 'foto', src: 'dunas/foto-1.jpg', alt: 'Jeep sobre la cima de una duna' },
-    { tipo: 'foto', src: 'dunas/foto-2.jpg', alt: 'Caravana de camionetas 4x4 al pie de las dunas' },
-    { tipo: 'foto', src: 'dunas/foto-4.jpg', alt: 'Dos 4x4 recorriendo las dunas' },
-    { tipo: 'video', src: 'dunas/video-1.mp4', poster: 'dunas/video-1-poster.jpg', alt: 'Video del recorrido en dunas 1' },
-    { tipo: 'video', src: 'dunas/video-2.mp4', poster: 'dunas/video-2-poster.jpg', alt: 'Video del recorrido en dunas 2' },
-    { tipo: 'video', src: 'dunas/video-3.mp4', poster: 'dunas/video-3-poster.jpg', alt: 'Video del recorrido en dunas 3' },
+    { tipo: 'foto', src: 'dunas/dunas-1.jpg', alt: 'Tres Jeep Wrangler bajando entre dunas', forma: 'grande' },
+    { tipo: 'foto', src: 'dunas/dunas-2.jpg', alt: 'Jeep con bandera en la cima de una duna', forma: 'alta' },
+    { tipo: 'foto', src: 'dunas/dunas-5.jpg', alt: 'Dos 4x4 recorriendo las dunas', forma: 'ancha' },
+    { tipo: 'foto', src: 'dunas/dunas-3.jpg', alt: 'Jeep rojo y Jeep amarillo en la arena', forma: 'alta' },
+    { tipo: 'foto', src: 'dunas/dunas-4.jpg', alt: 'Caravana de camionetas 4x4 en el desierto', forma: 'alta' },
+    { tipo: 'foto', src: 'dunas/dunas-6.jpg', alt: 'Camionetas preparadas formadas al pie de una duna', forma: 'alta' },
+    { tipo: 'video', src: 'dunas/video-1.mp4', poster: 'dunas/video-1-poster.jpg', alt: 'Jeep subiendo una duna' },
+    { tipo: 'video', src: 'dunas/video-2.mp4', poster: 'dunas/video-2-poster.jpg', alt: 'Caravana 4x4 en las dunas' },
+    { tipo: 'video', src: 'dunas/video-3.mp4', poster: 'dunas/video-3-poster.jpg', alt: 'Jeep en la cima de una duna' },
   ] as MediaDunas[],
 };
 

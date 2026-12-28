@@ -12,7 +12,7 @@
     </div>
     <div class="bento">
       @for (f of fotos; track f.src; let i = $index) {
-        <button class="thumb t{{ i }}" (click)="abrir(f)"><img [src]="f.src" [alt]="f.alt" loading="lazy" /><span class="mono">{{ f.alt }}</span></button>
+        <button class="thumb" [class]="f.forma" (click)="abrir(f)"><img [src]="f.src" [alt]="f.alt" loading="lazy" /><span class="mono">{{ f.alt }}</span></button>
       }
     </div>
     <p class="kicker videos-k">En ruta · video</p>
